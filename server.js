@@ -12,6 +12,11 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 
+// ================= ROOT ROUTE (FIX) =================
+app.get("/", (req, res) => {
+    res.send("🚀 Student API is running successfully");
+});
+
 // ================= DB CONNECTION =================
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log("✅ MongoDB Connected"))
@@ -128,6 +133,8 @@ app.put("/api/update-course", auth, async (req, res) => {
 });
 
 // ================= SERVER =================
-app.listen(process.env.PORT, () =>
-    console.log(`🚀 Server running on port ${process.env.PORT}`)
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () =>
+    console.log(`🚀 Server running on port ${PORT}`)
 );
